@@ -34,15 +34,31 @@ Let us go through the interface method by method:
 
 4. **`IEnumerable<BoolFlag> GetFlags();`**
 
+    In order to parse commands using helper parsing functions, *gash* requires to know beforehand all of the possible flags of a command. And that's exactly purpose of this method.
+
+    To create `BoolFlag` instances use the public constructor `public BoolFlag(string name, bool defaultValue = false)`.
+
+    Commands with no flags should still return valid - but empty - collection of `BoolFlag`s. Note that the values of `BoolFlag` instances are not relevant for the purpose of `GetFlags()`, only the names are used.
+
 5. **`void PrintManPage();`**
 
-5. **`bool Available();`**
+    This method is called when the built-in "man" command is called and its parameter equals to the result of the `Name()` method of the newly defined command. The purpose is to display manual page describing the command and how to use it. While the exact content of the manual page is up to the user of *gash*, here are some guidelines as to what it should include:
+    * Introduction informing that what is about to follow is a manual page for a command
+    * Name of the command, i.e. result of `Name()`
+    * List of possible version with regards to parameters and flags
+    * Description including detailed explanation of command's functionality and parameters
+
+    Take a look at built-in commands "man" and "list" to see the above in practice. Note that it is not possible to change manual pages of the built-in commands.
+
+     Useful header strings for the above bullet points are in order: `Resources.text.ManHeaderIntro`, `Resources.text.ManHeaderName`, `Resources.text.ManHeaderSynopsis` and `Resources.text.ManHeaderDescription`.
+
+6. **`bool Available();`**
 
     This method should return whether a command is currently available. Command availability can be dynamic, for example it can depend on the current game state. Unavailable commands are not displayed when built-in "list" command is called, as opposed to the available ones.
 
 ### Registering command
 
-Once a class implementing `ICommand` is ready, registering a command is one simple call. Let's use the previous example:
+Once a class implementing `ICommand` is ready, registering a command is one simple call. Suppose we called the class `ExampleCommand`:
 
 ```C#
 using Gash;
@@ -50,7 +66,7 @@ using Gash;
 GConsole.RegisterCommand(new ExampleCommand());
 ```
 
-It is advised to register all user created commands before starting *gash* framework (`GConsole.Start();`) even if they are not available to the player from the start.
+It is advised to register all user-created commands before starting *gash* framework (`GConsole.Start();`) even if they are not available to the player from the start.
 
 ## Built-in commands
 
