@@ -59,6 +59,14 @@ Under the hood, *gash* is using  [Sprache](https://github.com/sprache/Sprache), 
 
 3. **`AutoCompletionResult AutoComplete(string line);`**
 
+There is a lot of typing involved in playing a game built in *gash* framework and especially commands can quickly become tiresome. Apart from keeping them short and within "a-z" character range, auto-complete is a crucial feature of *gash*. Once again, while it's ultimately a responsibility of the user, *gash* packs many helper functions.
+
+First, you should get familiar with `AutoCompletionResult` class and particularly `AutoCompletionResultType` enum.
+
+Every time _Tab_ key is pressed, *gash* framework iterates over all registered commands and triggers their `AutoComplete` method and stores the results in an array. Currently, if one command returns result with type of `SuccessOneOption` and all other commands neither return  `SuccessMultipleOptions` nor `SuccessOneOption`, *gash* replaces the current line with the first element of `AutoCompletionResult.Results`.
+
+If command includes parameters, auto-completing them as well is essential. Combining `ParsingHelpers.AutoCompleteCommandBody` with `ParsingHelpers.AutoCompleteString` and `ParsingHelpers.AutoCompleteStringList` should cover most of the basic scenarios.
+
 4. **`IEnumerable<BoolFlag> GetFlags();`**
 
 In order to parse commands using helper parsing functions, *gash* requires to know beforehand all of the possible flags of a command. And that's exactly purpose of this method.
