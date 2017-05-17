@@ -78,10 +78,11 @@ Commands with no flags should still return valid - but empty - collection of `Bo
 5. **`void PrintManPage();`**
 
 This method is called when the built-in "man" command is called and its parameter equals to the result of the `Name()` method of the newly defined command. The purpose is to display manual page describing the command and how to use it. While the exact content of the manual page is up to the user of *gash*, here are some guidelines as to what it should include:
-    * Introduction informing that what is about to follow is a manual page for a command
-    * Name of the command, i.e. result of `Name()`
-    * List of possible version with regards to parameters and flags
-    * Description including detailed explanation of command's functionality and parameters
+
+* Introduction informing that what is about to follow is a manual page for a command
+* Name of the command, i.e. result of `Name()`
+* List of possible version with regards to parameters and flags
+* Description including detailed explanation of command's functionality and parameters
 
 Take a look at built-in commands "man" and "list" to see the above in practice. Note that it is not possible to change manual pages of the built-in commands.
 
@@ -105,4 +106,19 @@ It is advised to register all user-created commands before starting *gash* frame
 
 ## Built-in commands
 
+As was already mentioned in the previous section, *gash* comes with two built-in commands. There are several reasons for their existence:
+* They are essential for the kind of gameplay *gash* is aiming for. If player knew just about those two commands, he should be able to figure out everything else from just calling them.
+* Their functionality is so heavily intertwined with other commands, that it makes sense to include them in `ICommand` interface. E.g. `ICommand.Available` and `ICommand.PrintManPage`.
+* They can serve as an examples for implementing new commands.
 
+### man
+
+Inspired by famous type of software documentation in Unix world, *man* command displays "manual pages" of commands. In this case "manual page" is a few lines of text describing how to use a command and what does it do. Since commands are the only way of player interacting with *gash* framework, the idea is that if player knows how to use all of the commands, she/he pretty much knows how to play the game.
+
+Users interact with *man* command by implementing `ICommand.PrintManPage` method. You can read more on that in the previous section.
+
+### list
+
+Second command, *list* is pretty straightforward. It lists all of the currently available commands. It is a very simple command without any parameters and/or flags so it is a good starting point for learning how to implement commands.
+
+Users interact with *list* command by implementing `ICommand.Available` method. You can read more on that in the previous section.
